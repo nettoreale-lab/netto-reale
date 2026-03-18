@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NettoReale — Quanto prendi davvero in busta paga? Calcolatori, rinnovi contrattuali, fondi pensione e bonus per lavoratori dipendenti italiani.">
+<title>NettoReale — I conti veri sulla tua busta paga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Netto<span class="logo-accent">Reale</span><span class="logo-badge">beta</span></a>
+    <nav class="main-nav">
+      <a href="#calcolatore">Calcolatori</a>
+      <a href="#contratti">Contratti</a>
+      <a href="#pensione">Pensione</a>
+      <a href="#bonus">Bonus</a>
+      <a href="#notizie">Novità</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">Per i lavoratori dipendenti italiani</div>
+      <h1 class="hero-title">Quanti soldi hai<br><em>davvero</em> in tasca?</h1>
+      <p class="hero-sub">Traduciamo ogni legge, rinnovo contrattuale e bonus in euro concreti sul tuo stipendio. Niente slogan, solo calcoli reali.</p>
+      <div class="hero-cta">
+        <a href="#calcolatore" class="btn btn-primary">Calcola il tuo aumento</a>
+        <a href="#bonus" class="btn btn-secondary">Scopri i tuoi bonus</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">6</span><span class="stat-label">categorie</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">12</span><span class="stat-label">bonus disponibili</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">0€</span><span class="stat-label">costo per te</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contratti">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Seleziona la tua categoria</div>
+        <h2>Trova il tuo contratto</h2>
+        <p>Clicca sulla tua categoria per vedere aumenti, fondo pensione consigliato, guida all'apertura e bonus dedicati.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="cat-panel" id="catPanel" style="display:none">
+        <div class="panel-header">
+          <h3 id="panelTitle"></h3>
+          <button class="panel-close" id="panelClose">&#x2715;</button>
+        </div>
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="aumenti">Aumenti</button>
+          <button class="tab-btn" data-tab="pensione">Fondo pensione</button>
+          <button class="tab-btn" data-tab="bonuscat">Bonus categoria</button>
+        </div>
+        <div class="tab-content" id="tabAumenti"></div>
+        <div class="tab-content" id="tabPensione" style="display:none"></div>
+        <div class="tab-content" id="tabBonuscat" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="calcolatore">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Calcolatore stipendio</div>
+        <h2>Quanto prendo davvero in più?</h2>
+        <p>Inserisci i tuoi dati. Il calcolo usa gli scaglioni IRPEF 2025 reali e mostra da dove viene ogni euro.</p>
+      </div>
+      <div class="calc-box">
+        <div class="calc-fields">
+          <div class="field-group">
+            <label for="calcCategoria">Categoria contrattuale</label>
+            <select id="calcCategoria" onchange="aggiornaLivelli()"></select>
+          </div>
+          <div class="field-group">
+            <label for="calcLordo">Retribuzione lorda annua (€)</label>
+            <input type="number" id="calcLordo" value="28000" min="10000" max="120000" step="500" oninput="calcola()">
+          </div>
+          <div class="field-group">
+            <label for="calcLivello">Livello contrattuale</label>
+            <select id="calcLivello" onchange="calcola()"></select>
+          </div>
+          <div class="field-group">
+            <label for="calcAnno">Anno di riferimento</label>
+            <select id="calcAnno" onchange="calcola()">
+              <option value="0.4">2024 (parziale)</option>
+              <option value="0.7">2025</option>
+              <option value="1" selected>2026 (pieno)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="result-main">
+            <div class="result-label">Aumento netto reale / anno</div>
+            <div class="result-value" id="calcRisultato">+ €0</div>
+            <div class="result-sub" id="calcMensile">— al mese</div>
+          </div>
+          <div class="result-alerts" id="calcAlerts"></div>
+        </div>
+        <div class="calc-breakdown" id="calcBreakdown"></div>
+        <div class="calc-disclaimer">
+          Stima basata su scaglioni IRPEF 2025 e contributi INPS standard (9,19%). Non include addizionali regionali/comunali. Per un calcolo preciso consulta un CAF.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bonus">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Bonus e agevolazioni 2025–2026</div>
+        <h2>Soldi che probabilmente non stai prendendo</h2>
+        <p>Bonus, detrazioni e agevolazioni per lavoratori dipendenti, famiglie e studenti. Molti sono poco conosciuti o mai richiesti.</p>
+      </div>
+      <div class="bonus-filters" id="bonusFilters"></div>
+      <div class="bonus-grid" id="bonusGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="curiosita">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Cose che nessuno ti dice</div>
+        <h2>Meccanismi nascosti sulla tua busta paga</h2>
+        <p>Tutto quello che i giornali non spiegano e che impatta concretamente il tuo reddito ogni mese.</p>
+      </div>
+      <div class="curiosity-list" id="curiosityList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="notizie">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Ultime novità</div>
+        <h2>Impatto reale — non titoli di giornale</h2>
+        <p>Ogni aggiornamento tradotto in euro concreti per il lavoratore medio.</p>
+      </div>
+      <div class="news-list" id="newsList"></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Vuoi restare aggiornato?</h2>
+        <p>Ogni volta che c'è un rinnovo contrattuale, un nuovo bonus o una legge che tocca la tua busta paga, te lo spieghiamo in euro concreti.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="la tua email" id="newsletterEmail">
+          <button class="btn btn-primary" onclick="iscriviNewsletter()">Iscriviti gratis</button>
+        </div>
+        <p class="form-note">Nessuno spam. Solo aggiornamenti che valgono soldi.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Netto<span class="logo-accent">Reale</span></span>
+      <p>Informazione finanziaria gratuita per lavoratori dipendenti italiani.</p>
+      <p class="footer-disc">I contenuti hanno scopo informativo e non sostituiscono la consulenza di un professionista. Verifica sempre con il tuo CAF, patronato o consulente del lavoro.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Sezioni</h4>
+        <a href="#contratti">Contratti</a>
+        <a href="#calcolatore">Calcolatori</a>
+        <a href="#bonus">Bonus</a>
+        <a href="#notizie">Novità</a>
+      </div>
+      <div class="footer-col">
+        <h4>Risorse</h4>
+        <a href="https://www.inps.it" target="_blank" rel="noopener">INPS</a>
+        <a href="https://www.agenziaentrate.gov.it" target="_blank" rel="noopener">Agenzia Entrate</a>
+        <a href="https://www.covip.it" target="_blank" rel="noopener">COVIP</a>
+        <a href="https://www.lavoro.gov.it" target="_blank" rel="noopener">Min. Lavoro</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 NettoReale — Aggiornato a marzo 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
